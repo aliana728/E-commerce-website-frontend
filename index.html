@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Filter App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Navigation -->
+        <header class="header">
+            <h1> E-Commerce Store</h1>
+            <p class="subtitle">Filter & Shop Smart</p>
+            
+            <nav class="top-nav">
+                <button id="homeBtn" class="nav-btn" onclick="showProducts()">
+                     Shop
+                </button>
+                <button id="cartIcon" class="nav-btn">
+                    🛒 Cart <span id="cartCount" class="badge">0</span>
+                </button>
+                <button id="wishlistIcon" class="nav-btn">
+                    ❤️ Wishlist <span id="wishlistCount" class="badge">0</span>
+                </button>
+                <button id="ordersIcon" class="nav-btn">
+                    📦 Orders
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main">
+            <!-- Sidebar - Filters (only show on shop page) -->
+            <aside class="sidebar" id="sidebar">
+                <div class="filter-section">
+                    <h3>🔍 Search</h3>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input"
+                        placeholder="Search products..."
+                    >
+                </div>
+
+                <div class="filter-section">
+                    <h3> Category</h3>
+                    <div class="filter-options">
+                        <label>
+                            <input type="radio" name="category" value="all" checked>
+                            All Products
+                        </label>
+                        <label>
+                            <input type="radio" name="category" value="electronics">
+                            Electronics
+                        </label>
+                        <label>
+                            <input type="radio" name="category" value="clothing">
+                            Clothing
+                        </label>
+                        <label>
+                            <input type="radio" name="category" value="books">
+                            Books
+                        </label>
+                        <label>
+                            <input type="radio" name="category" value="sports">
+                            Sports
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Price Range</h3>
+                    <div class="price-range">
+                        <input 
+                            type="range" 
+                            id="priceRange" 
+                            min="0" 
+                            max="10000" 
+                            value="10000"
+                            class="slider"
+                        >
+                        <div class="price-display">
+                            Max: ₹<span id="priceValue">10000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3>⬆️ Sort By</h3>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="default">Default</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+
+                <button id="resetBtn" class="reset-button">🔄 Reset Filters</button>
+            </aside>
+
+            <!-- Main Content Area -->
+            <section id="mainContent" class="products-section">
+                <div class="stats">
+                    <p>Found <span id="productCount">0</span> products</p>
+                </div>
+
+                <div id="productsContainer" class="products-grid"></div>
+
+                <div id="noProducts" class="no-products hidden">
+                    <p>😔 No products found. Try different filters!</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 E-Commerce Store | Built with JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
